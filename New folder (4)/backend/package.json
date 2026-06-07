@@ -1,0 +1,60 @@
+{
+  "name": "foodflow-delivery-app",
+  "version": "1.0.0",
+  "description": "Food delivery super app with auth, user ordering, Razorpay, and real-time tracking",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "setup:env": "node -e \"const fs=require('fs'); if(!fs.existsSync('.env')){fs.copyFileSync('.env.example','.env');console.log('Created .env');} else {console.log('.env already exists');}\"",
+    "test": "jest --runInBand",
+    "test:unit": "jest --runInBand tests/unit",
+    "test:integration": "jest --runInBand tests/integration",
+    "test:coverage": "jest --runInBand --coverage",
+    "seed": "node src/scripts/seed.js",
+    "build:frontend": "npm run build --prefix frontend",
+    "deploy:check": "node deploy/scripts/validate-env.js",
+    "lint": "echo \"No lint configured\""
+  },
+  "keywords": [
+    "auth",
+    "microservice",
+    "node",
+    "express",
+    "jwt",
+    "mongodb"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.0",
+    "bullmq": "^5.0.0",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "csurf": "^1.2.2",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "express-http-proxy": "^2.0.0",
+    "express-rate-limit": "^6.8.0",
+    "helmet": "^7.0.0",
+    "ioredis": "^5.3.2",
+    "joi": "^17.9.2",
+    "jsonwebtoken": "^9.0.0",
+    "mongoose": "^7.3.2",
+    "morgan": "^1.10.0",
+    "nodemailer": "^6.9.16",
+    "razorpay": "^2.9.6",
+    "socket.io": "^4.8.3",
+    "swagger-ui-express": "^4.6.3",
+    "winston": "^3.10.0",
+    "xss-clean": "^0.1.1",
+    "yamljs": "^0.3.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "mongodb-memory-server": "^10.1.4",
+    "nodemon": "^3.0.1",
+    "supertest": "^7.2.2"
+  }
+}

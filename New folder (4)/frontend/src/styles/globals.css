@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --surface: #0A0A0A;
+  --surface-muted: #0f172a;
+  --surface-inverted: #ffffff;
+  --foreground: #ffffff;
+  --muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.1);
+  --ring: rgba(220, 38, 38, 0.5);
+  --card: rgba(15, 23, 42, 0.45);
+  --card-foreground: #ffffff;
+  --brand-primary: #dc2626;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(220, 38, 38, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(220, 38, 38, 0.1) 0%, transparent 40%),
+    var(--surface);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+  
+  .glass-dark {
+    @apply border border-white/5 bg-black/40 backdrop-blur-2xl;
+  }
+
+  .premium-gradient {
+    @apply bg-gradient-to-br from-brand-600 via-brand-500 to-brand-400;
+  }
+
+  .text-premium {
+    @apply bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-surface;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+}
